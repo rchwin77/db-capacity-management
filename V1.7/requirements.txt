@@ -1,0 +1,8 @@
+streamlit
+pandas
+oracledb
+Pillow
+altair
+numpy
+watchdog
+altair
