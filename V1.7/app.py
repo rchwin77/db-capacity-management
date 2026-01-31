@@ -10,6 +10,7 @@ import altair as alt
 import numpy as np
 import streamlit.components.v1 as components
 import extra_streamlit_components as stx  # 쿠키 매니저
+from urllib.parse import quote  # URL parameter encoding
 
 # [모듈 임포트]
 import sql_queries as sqls
@@ -362,8 +363,8 @@ def render_common_view(sid, menu_type):
             if len(event.selection.rows) > 0:
                 row_idx = event.selection.rows[0]
                 if target_col in df_display.columns:
-                    target_val = df_display.iloc[row_idx][target_col] 
-                    js_code = f"""<script>window.open("?page=popup&sid={sid}&target={target_val}&type={menu_type}", "db_monitor_popup", "width=1200,height=900");</script>"""
+                    target_val = df_display.iloc[row_idx][target_col]
+                    js_code = f"""<script>window.open("?page=popup&sid={quote(str(sid), safe='')}&target={quote(str(target_val), safe='')}&type={quote(str(menu_type), safe='')}", "db_monitor_popup", "width=1200,height=900");</script>"""
                     components.html(js_code, height=0)
                 else: st.error(f"Error: '{target_col}' column not found in data.")
 
@@ -550,7 +551,7 @@ def render_top_growth_view(sidebar_sid):
 
                 if target_col in df_display.columns:
                     target_val = df_display.iloc[row_idx][target_col]
-                    js_code = f"""<script>window.open("?page=popup&sid={popup_sid}&target={target_val}&type=Table", "db_monitor_popup", "width=1200,height=900");</script>"""
+                    js_code = f"""<script>window.open("?page=popup&sid={quote(str(popup_sid), safe='')}&target={quote(str(target_val), safe='')}&type=Table", "db_monitor_popup", "width=1200,height=900");</script>"""
                     components.html(js_code, height=0)
                 else: st.error(f"데이터에 '{target_col}' 컬럼이 없습니다.")
         else:
